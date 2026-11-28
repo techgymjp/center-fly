@@ -1,4 +1,6 @@
-// Android / iOS アプリに同梱する Web ファイルを www/ にコピーする(Web 版はリポジトリのファイルをそのまま公開する)
+// Web ファイルを www/ にコピーする。
+// APP_PLATFORM=android / ios … アプリに同梱する(Capacitor)。その OS で使わない部分と Web 版だけの部分を取り除く
+// APP_PLATFORM=web           … Web 版として公開する(Vercel)。何も取り除かない
 const fs = require('fs');
 const path = require('path');
 
@@ -22,8 +24,8 @@ for (const item of [
 //   ios-only     … iOS アプリだけ(App Tracking Transparency、iOS の広告 ID)。APP_PLATFORM=android のとき取り除く
 // 目印は HTML が <!-- 名前 … --> 〜 <!-- /名前 -->、JS が // 名前:start 〜 // 名前:end、CSS が /* 名前:start */ 〜 /* 名前:end */
 const platform = process.env.APP_PLATFORM || '';
-if (!['', 'android', 'ios'].includes(platform)) throw new Error(`APP_PLATFORM は android か ios: ${platform}`);
-const strip = ['web-only'];
+if (!['', 'android', 'ios', 'web'].includes(platform)) throw new Error(`APP_PLATFORM は android / ios / web: ${platform}`);
+const strip = platform === 'web' ? [] : ['web-only'];
 if (platform === 'ios') strip.push('android-only');
 if (platform === 'android') strip.push('ios-only');
 for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', 'ads.js']) {
@@ -49,7 +51,7 @@ for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', 'ads.js']) 
   }
 }
 // 取り除き漏れがあればビルドを止める
-const banned = ['web-only', 'play.google.com', 'storeLink', 'window.CenterFly', 'setBot', 'rotate.msg', 'portraitMQ', 'title.sound'];
+const banned = platform === 'web' ? [] : ['web-only', 'play.google.com', 'storeLink', 'window.CenterFly', 'setBot', 'rotate.msg', 'portraitMQ', 'title.sound'];
 if (platform === 'ios') banned.push('android', 'Android', 'backButton', 'exitApp');
 if (platform === 'android') banned.push('ios-only', 'requestTrackingAuthorization', '4411468910');
 for (const file of fs.readdirSync(out)) {
