@@ -24,8 +24,8 @@
     <canvas id="view"></canvas>
     <canvas id="game" width="960" height="640"></canvas>
     <div id="langSel" hidden>
-      <button class="langBtn" type="button" data-lang="ja">日本語</button>
-      <button class="langBtn" type="button" data-lang="en">English</button>
+      <label for="langSelect" aria-label="Language">🌐</label>
+      <select id="langSelect"></select>
     </div>
     <!-- web-only: Google Play へのリンク(アプリのビルドでは取り除く) -->
     <a id="storeLink" class="storeBtn" href="https://play.google.com/store/apps/details?id=jp.techgym.centerfly&amp;hl=ja" data-i18n-href="url.play" data-i18n="legal.play" target="_blank" rel="noopener">▶ Android アプリ(Google Play)</a>
@@ -61,6 +61,21 @@
   </div>
 </div>
 <script src="vendor/three.min.js"></script>
+<script src="lang/ja.js"></script>
+<script src="lang/en.js"></script>
+<script src="lang/es.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/de.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/it.js"></script>
+<script src="lang/ko.js"></script>
+<script src="lang/zh-TW.js"></script>
+<script src="lang/id.js"></script>
+<script src="lang/ru.js"></script>
+<script src="lang/vi.js"></script>
+<script src="lang/tr.js"></script>
+<script src="lang/th.js"></script>
+<script src="lang/ar.js"></script>
 <script src="i18n.js"></script>
 <script src="sound.js"></script>
 <script src="build-info.js"></script>

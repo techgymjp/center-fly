@@ -26,6 +26,9 @@
 
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
+  // HUD などの配置は左から右のまま。右から左の言語(アラビア語)の文は、中央寄せの文だけ ctx.direction で向きを変える
+  canvas.dir = 'ltr';
+  const MAXW = 920; // 横 960 の画面からはみ出さない最大幅(長い言語は横に縮める)
 
   // ---------- 乱数 ----------
   function mulberry32(seed) {
@@ -690,7 +693,7 @@
       ctx.beginPath();
       ctx.moveTo(ax, H - 8); ctx.lineTo(ax - 14, H - 30); ctx.lineTo(ax + 14, H - 30);
       ctx.closePath(); ctx.fill();
-      ctx.fillText(t('ind.over'), ax, H - 36);
+      ctx.fillText(t('ind.over'), ax, H - 36, 300);
     } else {
       const ax = Math.max(20, Math.min(W - 20, p.x));
       const ay = Math.max(20, Math.min(H - 20, p.y));
@@ -753,16 +756,24 @@
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(t('hud.pitch', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40);
-    ctx.font = 'bold 16px sans-serif';
-    // 捕球・落球・連続を横に並べる(言語で文字幅が変わるので測って詰める)
-    let hx = 24;
-    for (const [key, n, col] of [['hud.catches', state.catches, '#9fe8ff'], ['hud.misses', state.misses, '#ff8b8b'], ['hud.streak', state.streak, '#ffe14d']]) {
-      const label = t(key, { n });
-      ctx.fillStyle = col;
-      ctx.fillText(label, hx, 64);
-      hx += Math.max(72, ctx.measureText(label).width + 14);
+    ctx.fillText(t('hud.pitch', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40, 226);
+    // 捕球・落球・連続を横に並べる(言語で文字幅が変わるので測って詰め、枠に入らなければ字を小さくする)
+    const stats = [['hud.catches', state.catches, '#9fe8ff'], ['hud.misses', state.misses, '#ff8b8b'], ['hud.streak', state.streak, '#ffe14d']]
+      .map(([key, n, col]) => [t(key, { n }), col]);
+    let fs = 16, widths;
+    for (;;) {
+      ctx.font = `bold ${fs}px sans-serif`;
+      widths = stats.map(([label]) => Math.max(fs * 4.5, ctx.measureText(label).width + fs * 0.9));
+      if (fs <= 11 || widths.reduce((a, b) => a + b, 0) - fs * 0.9 <= 226) break;
+      fs--;
     }
+    let hx = 24;
+    stats.forEach(([label, col], i) => {
+      ctx.fillStyle = col;
+      ctx.fillText(label, hx, 64, 250 - hx);
+      hx += widths[i];
+    });
+    ctx.font = 'bold 16px sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.fillText(`SCORE ${state.score}`, 24, 86);
 
@@ -776,7 +787,7 @@
     ctx.font = '10px sans-serif';
     ctx.fillStyle = '#ddd';
     ctx.textAlign = 'right';
-    ctx.fillText(t('hud.dash'), 250, 90);
+    ctx.fillText(t('hud.dash'), 250, 90, 120);
     ctx.textAlign = 'left';
 
     // 風
@@ -827,8 +838,8 @@
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.font = 'bold 12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(t('ring.fwd'), RING.x, RING.y - RING.r - 6);
-    ctx.fillText(t('ring.back'), RING.x, RING.y + RING.r + 15);
+    ctx.fillText(t('ring.fwd'), RING.x, RING.y - RING.r - 6, RING.r * 2);
+    ctx.fillText(t('ring.back'), RING.x, RING.y + RING.r + 15, RING.r * 2);
     // ノブ
     const kx = RING.x + mx * RING.r * 0.6, ky = RING.y - my * RING.r * 0.6;
     ctx.fillStyle = mag > 0.1 ? '#ffe14d' : 'rgba(255,255,255,0.6)';
@@ -844,7 +855,7 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = on ? '#222' : '#fff';
       ctx.font = `bold ${name === 'dash' ? 16 : 13}px sans-serif`;
-      ctx.fillText(t(b.label), b.x, b.y + 3);
+      ctx.fillText(t(b.label), b.x, b.y + 3, b.r * 1.75);
       ctx.font = '10px sans-serif';
       if (!isTouch) ctx.fillText(b.key, b.x, b.y + 17);
     }
@@ -865,9 +876,11 @@
       ctx.font = `900 ${p.size}px sans-serif`;
       ctx.lineWidth = 6;
       ctx.strokeStyle = 'rgba(0,0,0,0.7)';
-      ctx.strokeText(p.text, 0, 0);
+      // 「+600」のように文字のない表示は、右から左の言語でも左から右に描く(「600+」にしない)
+      ctx.direction = /\p{L}/u.test(p.text) ? I18N.dir : 'ltr';
+      ctx.strokeText(p.text, 0, 0, MAXW / sc);
       ctx.fillStyle = p.color;
-      ctx.fillText(p.text, 0, 0);
+      ctx.fillText(p.text, 0, 0, MAXW / sc);
       ctx.restore();
       line++;
     }
@@ -876,11 +889,13 @@
   function centerText(text, y, size, color = '#fff', weight = 'bold') {
     ctx.font = `${weight} ${size}px sans-serif`;
     ctx.textAlign = 'center';
+    ctx.direction = I18N.dir;
     ctx.lineWidth = 5;
     ctx.strokeStyle = 'rgba(0,0,0,0.7)';
-    ctx.strokeText(text, W / 2, y);
+    ctx.strokeText(text, W / 2, y, MAXW);
     ctx.fillStyle = color;
-    ctx.fillText(text, W / 2, y);
+    ctx.fillText(text, W / 2, y, MAXW);
+    ctx.direction = 'ltr';
   }
 
   function drawTitle() {
@@ -892,7 +907,9 @@
     ctx.fillStyle = '#e6e6e6';
     // タッチ操作(アプリ・スマホ)ではキー名ではなくボタン名で案内する
     const lines = [1, 2, 3, 4, 5, 6].map((i) => t(`help.${isTouch ? 'touch' : 'key'}.${i}`));
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, 262 + i * 30));
+    ctx.direction = I18N.dir;
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, 262 + i * 30, MAXW));
+    ctx.direction = 'ltr';
     if (state.best) centerText(t('title.best', { c: state.best.catches, t: TOTAL, s: state.best.score }), 470, 20, '#9fe8ff');
     if (Math.floor(state.time * 2) % 2 === 0) centerText(t(isTouch ? 'title.start.touch' : 'title.start.key'), 540, 30, '#ffffff');
     // web-only:start
@@ -921,8 +938,10 @@
     ctx.font = '16px sans-serif';
     ctx.fillStyle = '#e6e6e6';
     ctx.textAlign = 'center';
-    ctx.fillText(t('over.line1', { s: state.score, k: state.bestStreak, nav: navLabel() }), W / 2, 216);
-    ctx.fillText(t('over.line2', { d: state.tech.dive, j: state.tech.jump, h: state.tech.hr, r: state.tech.running }), W / 2, 238);
+    ctx.direction = I18N.dir;
+    ctx.fillText(t('over.line1', { s: state.score, k: state.bestStreak, nav: navLabel() }), W / 2, 216, MAXW);
+    ctx.fillText(t('over.line2', { d: state.tech.dive, j: state.tech.jump, h: state.tech.hr, r: state.tech.running }), W / 2, 238, MAXW);
+    ctx.direction = 'ltr';
     if (state.newRecord) centerText(t('over.new'), 268, 20, '#ff8a65');
     else if (state.best) centerText(t('over.best', { c: state.best.catches, s: state.best.score }), 268, 17, '#9fe8ff');
   }
@@ -969,8 +988,11 @@
     }
     g.fillStyle = '#3a8a36'; g.fillRect(0, 560, 1200, 70);
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    const font = (w, sz) => `${w} ${sz}px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif`;
-    g.fillStyle = '#9fd8ff'; g.font = font(800, 36); g.fillText(t('card.head', { nav: navLabel() }), 600, 70);
+    g.direction = I18N.dir;
+    // 日本語は日本語の字形のフォントを優先する(ほかの言語は端末の既定のフォント)
+    const family = I18N.lang === 'ja' ? '"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif' : 'sans-serif';
+    const font = (w, sz) => `${w} ${sz}px ${family}`;
+    g.fillStyle = '#9fd8ff'; g.font = font(800, 36); g.fillText(t('card.head', { nav: navLabel() }), 600, 70, 1100);
     const gold = g.createLinearGradient(0, 120, 0, 280);
     gold.addColorStop(0, '#fff6c4'); gold.addColorStop(0.5, '#ffd000'); gold.addColorStop(1, '#ff8a00');
     g.fillStyle = gold; g.font = font(900, 140); g.fillText(t('card.catches', { c: state.catches, t: TOTAL }), 600, 200, 1100);
@@ -979,7 +1001,7 @@
     g.fillStyle = '#ffffff'; g.font = font(800, 40);
     g.fillText(t('card.line1', { s: state.score, k: state.bestStreak }), 600, 415, 1100);
     g.fillText(t('card.line2', { d: state.tech.dive, j: state.tech.jump, h: state.tech.hr }), 600, 485, 1100);
-    g.fillStyle = '#eef6e8'; g.font = font(700, 28); g.fillText(t('card.tags'), 600, 595);
+    g.fillStyle = '#eef6e8'; g.font = font(700, 28); g.fillText(t('card.tags'), 600, 595, 1100);
     return new Promise((res) => c.toBlob(res, 'image/png'));
   }
 
@@ -1050,7 +1072,7 @@
       }
       if (state.paused && !isPortrait()) {
         ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(0, 0, W, H);
-        centerText('PAUSE', H * 0.3, 56);
+        centerText(t('pause.title'), H * 0.3, 56);
         if (!isTouch) centerText(t('pause.resume'), H * 0.3 + 40, 18);
       }
     }
@@ -1075,7 +1097,7 @@
     ctx.fillStyle = state.nav ? '#222' : '#fff';
     ctx.font = 'bold 13px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(t('nav.btn', { s: state.nav ? 'ON' : 'OFF' }), x, y + 5);
+    ctx.fillText(t('nav.btn', { s: state.nav ? 'ON' : 'OFF' }), x, y + 5, w - 12);
     ctx.restore();
   }
 
@@ -1099,9 +1121,9 @@
     ctx.lineWidth = 6;
     ctx.strokeStyle = 'rgba(0,0,0,0.75)';
     const px = Math.max(80, Math.min(W - 80, p.x)), py = Math.max(60, Math.min(H - 40, p.y));
-    ctx.strokeText(hint, px, py);
+    ctx.strokeText(hint, px, py, 150);
     ctx.fillStyle = blink ? '#ffe14d' : '#ff7043';
-    ctx.fillText(hint, px, py);
+    ctx.fillText(hint, px, py, 150);
     ctx.restore();
   }
 
@@ -1114,7 +1136,7 @@
       ctx.fillStyle = '#ffe14d';
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(t('sound.tap'), x, y + 43);
+      ctx.fillText(t('sound.tap'), x, y + 43, 160);
     }
     ctx.fillStyle = 'rgba(0,0,0,0.5)';
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
@@ -1254,7 +1276,7 @@
   for (const ev of ['pointerdown', 'pointerup']) legalEl.addEventListener(ev, (e) => e.stopPropagation());
   // タイトル画面の言語切り替え
   const langEl = document.getElementById('langSel');
-  document.querySelectorAll('[data-lang]').forEach((el) => el.addEventListener('click', () => I18N.setLang(el.dataset.lang)));
+  document.getElementById('langSelect').addEventListener('change', (e) => I18N.setLang(e.target.value));
   for (const ev of ['pointerdown', 'pointerup']) langEl.addEventListener(ev, (e) => e.stopPropagation());
   const titleOnly = [legalEl, langEl]; // タイトル画面でだけ出す DOM
   // web-only:start

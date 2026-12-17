@@ -211,30 +211,35 @@ html, body {
   bottom: 8px;
   z-index: 2;
   display: flex;
+  align-items: center;
   gap: 6px;
   font-family: sans-serif;
+  direction: ltr;
 }
 
 #langSel[hidden] {
   display: none;
 }
 
-#langSel .langBtn {
+#langSel label {
+  font-size: 18px;
+  line-height: 30px;
+}
+
+#langSel select {
   font: inherit;
-  font-size: 13px;
-  padding: 5px 14px;
+  font-size: 14px;
+  padding: 5px 10px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(0, 0, 0, 0.55);
   color: #fff;
   cursor: pointer;
 }
 
-#langSel .langBtn.on {
-  background: rgba(255, 225, 77, 0.9);
-  border-color: #ffe14d;
-  color: #222;
-  font-weight: bold;
+#langSel option {
+  color: #000;
+  background: #fff;
 }
 
 #share .sbtn.retry,

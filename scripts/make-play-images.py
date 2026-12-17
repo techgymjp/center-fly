@@ -2,7 +2,8 @@
 #   python3 scripts/make-play-images.py
 # 出力: docs/store/play/<言語コード>/screenshots/1-…jpg（5 枚・1920×1080・上に説明の帯）
 #       docs/store/play/<言語コード>/feature-graphic.png（1024×500・Play に登録済みのアプリ名）
-# 元画像: docs/store/{ja,en}-*.png（ゲーム画面。ja-JP は日本語、ほかは英語の画面）
+# 元画像: store-shots/<ゲームの言語>-*.png（各言語のゲーム画面。大きいのでリポジトリには入れない）
+#           先に Web 版をビルドして配信し、node scripts/capture-store-shots.js store-shots http://localhost:8766 で撮る
 #         docs/store/feature-graphic-bg.png（文字なしの背景）
 # 必要なもの: Pillow（raqm つき）、fonttools、Noto フォント（apt の fonts-noto-core fonts-noto-cjk）
 import os
@@ -12,10 +13,15 @@ from fontTools.ttLib import TTFont
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 STORE = os.path.join(ROOT, 'docs/store')
 OUT = os.path.join(STORE, 'play')
+SRC = os.path.join(ROOT, 'store-shots')
 NOTO = '/usr/share/fonts/truetype/noto/'
 CJK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 
 SHOTS = ['1-title', '2-chase', '3-diving', '4-hr-catch', '5-result']
+
+# Play の言語コード → ゲームの言語（lang/*.js）
+GAME_LANG = {'ja-JP': 'ja', 'en-US': 'en', 'es-419': 'es', 'pt-BR': 'pt', 'de-DE': 'de', 'fr-FR': 'fr', 'it-IT': 'it',
+             'ko-KR': 'ko', 'ru-RU': 'ru', 'tr-TR': 'tr'}
 
 # Play に登録済みのアプリ名（Check Google Play で読み出したもの。変更しない）
 TITLES = {
@@ -132,7 +138,7 @@ def draw_line(img, text, lang, cx, cy, size, max_w, fill, stroke, stroke_w):
 
 
 def screenshot(lang, i, name):
-    src = Image.open(os.path.join(STORE, ('ja' if lang == 'ja-JP' else 'en') + f'-{name}.png')).convert('RGB')
+    src = Image.open(os.path.join(SRC, f'{GAME_LANG.get(lang, lang)}-{name}.png')).convert('RGB')
     W, H, BAND = 1920, 1080, 180
     out = src.resize((W, H)).filter(ImageFilter.GaussianBlur(28))
     out = Image.blend(out, Image.new('RGB', (W, H), (8, 14, 40)), 0.55)

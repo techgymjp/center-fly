@@ -10,7 +10,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 for (const item of [
   'index.html', 'style.css', 'manifest.json', 'icon.svg',
-  'game.js', 'scene3d.js', 'sound.js', 'ads.js', 'i18n.js', 'vendor',
+  'game.js', 'scene3d.js', 'sound.js', 'ads.js', 'i18n.js', 'lang', 'vendor',
 ]) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
@@ -28,7 +28,8 @@ if (!['', 'android', 'ios', 'web'].includes(platform)) throw new Error(`APP_PLAT
 const strip = platform === 'web' ? [] : ['web-only'];
 if (platform === 'ios') strip.push('android-only');
 if (platform === 'android') strip.push('ios-only');
-for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', 'ads.js']) {
+const langFiles = fs.readdirSync(path.join(out, 'lang')).filter((f) => f.endsWith('.js')).map((f) => `lang/${f}`);
+for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', 'ads.js', ...langFiles]) {
   const p = path.join(out, file);
   let text = fs.readFileSync(p, 'utf8');
   for (const tag of strip) {
@@ -54,7 +55,7 @@ for (const file of ['index.html', 'style.css', 'game.js', 'i18n.js', 'ads.js']) 
 const banned = platform === 'web' ? [] : ['web-only', 'play.google.com', 'storeLink', 'window.CenterFly', 'setBot', 'rotate.msg', 'portraitMQ', 'title.sound'];
 if (platform === 'ios') banned.push('android', 'Android', 'backButton', 'exitApp');
 if (platform === 'android') banned.push('ios-only', 'requestTrackingAuthorization', '4411468910');
-for (const file of fs.readdirSync(out)) {
+for (const file of [...fs.readdirSync(out), ...langFiles]) {
   if (!/\.(html|js|css)$/.test(file)) continue;
   const text = fs.readFileSync(path.join(out, file), 'utf8');
   for (const bad of banned) {

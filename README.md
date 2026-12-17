@@ -18,8 +18,12 @@ GitHub Pages などの静的ホスティングにそのまま置けます。
 
 ## 言語
 
-日本語と英語に対応しています。端末(ブラウザ)の言語が日本語なら日本語、それ以外は英語で表示し、タイトル画面左下のボタンで切り替えられます(設定は保存)。
-文言は `i18n.js` にまとめています(構成は techgymjp/jet-fighter の `js/i18n.js` と同じ)。Android アプリは英語の端末ではアプリ名も「Center Fly」になります。
+15 言語に対応しています: 日本語・英語・スペイン語・ポルトガル語(ブラジル)・ドイツ語・フランス語・イタリア語・韓国語・繁体字中国語・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語(右から左に表示)。
+端末(ブラウザ)の言語に合わせて自動で選び、タイトル画面左下の 🌐 のメニューで切り替えられます(設定は保存)。Web 版では `?lang=ko` のように URL でも指定できます。
+文言は言語ごとに `lang/<言語>.js` にあり、`i18n.js` は言語の選択と表示だけを受け持ちます。言語を足すときは `lang/` にファイルを足し、`i18n.js` の一覧と `index.html` の読み込みに加えます。
+Android アプリのアプリ名も端末の言語に合わせます(`android/app/src/main/res/values-<言語>/strings.xml`)。
+
+ストアのスクリーンショットは各言語のゲーム画面から作ります: `npm run build:web` → `www/` を `python3 -m http.server 8766` で配信 → `node scripts/capture-store-shots.js store-shots http://localhost:8766`(自動操作で撮影。`store-shots/` はコミットしない)→ `python3 scripts/make-play-images.py`(`docs/store/play/<言語>/` に出力)。
 
 ## 操作
 
@@ -134,4 +138,4 @@ A 3D baseball game viewed from behind the center fielder, looking in toward home
 - The yellow ring on the grass (NAV) shows where the ball will land. Your result shows whether NAV was on.
 - Every out sets off fireworks and a big cheer.
 - Open `index.html` in a browser to play. An Android app (Capacitor) is also built by GitHub Actions.
-- The game switches to English automatically when your device language is not Japanese; you can also switch on the title screen.
+- The game is available in 15 languages and follows your device language; you can also switch from the 🌐 menu on the title screen (or with `?lang=xx` on the web).

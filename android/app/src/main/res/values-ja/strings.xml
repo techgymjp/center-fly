@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- 端末の言語ごとのアプリ名(ゲーム内のタイトルと同じ) -->
+    <string name="app_name">センターフライ</string>
+    <string name="title_activity_main">センターフライ</string>
+</resources>
