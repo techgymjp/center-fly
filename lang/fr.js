@@ -93,13 +93,13 @@
   'share.copied': "Copié ! Collez-le sur vos réseaux sociaux",
   'share.copyFail': "Copie impossible. Utilisez le bouton X ou LINE",
   'share.perfect': " PARTIE PARFAITE !",
-  'share.text': "⚾J'ai attrapé {c}/{t} chandelles dans Fly Ball Catch !{p}\nTitre : {r}  SCORE {s} ({nav})\n{d} plongeons, {h} circuits volés, meilleure série {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾J'ai attrapé {c}/{t} chandelles dans Fly Ball Catch !{p}\nTitre : {r}  SCORE {s} ({nav})\n{d} plongeons, {h} circuits volés, meilleure série {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "{c}/{t} attrapées",
   'card.rank': "Titre : {r}",
   'card.line1': "SCORE {s} ・ Meilleure série {k}",
   'card.line2': "Plongeon {d}  Saut {j}  Circuits volés {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

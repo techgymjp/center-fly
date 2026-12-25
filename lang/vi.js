@@ -93,13 +93,13 @@
   'share.copied': "Đã sao chép! Hãy dán lên mạng xã hội",
   'share.copyFail': "Không sao chép được. Hãy dùng nút X hoặc LINE",
   'share.perfect': " VÁN ĐẤU HOÀN HẢO!",
-  'share.text': "⚾Mình đã bắt được {c}/{t} quả bóng bổng trong Fly Ball Catch!{p}\nDanh hiệu: {r}  SCORE {s} ({nav})\n{d} lần bay người, chặn {h} home run, chuỗi dài nhất {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾Mình đã bắt được {c}/{t} quả bóng bổng trong Fly Ball Catch!{p}\nDanh hiệu: {r}  SCORE {s} ({nav})\n{d} lần bay người, chặn {h} home run, chuỗi dài nhất {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "Bắt được {c}/{t}",
   'card.rank': "Danh hiệu: {r}",
   'card.line1': "SCORE {s} ・ Chuỗi dài nhất {k}",
   'card.line2': "Bay người {d}  Nhảy {j}  Chặn HR {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

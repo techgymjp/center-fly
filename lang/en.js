@@ -74,13 +74,13 @@
   'share.copied': 'Copied! Paste it into your social media',
   'share.copyFail': 'Could not copy. Please use the X or LINE button',
   'share.perfect': ' PERFECT GAME!',
-  'share.text': '⚾I caught {c}/{t} fly balls in Center Fly!{p}\nRank: {r}  SCORE {s} ({nav})\n{d} diving catches, {h} home runs robbed, best streak {k}\n#CenterFly #ClaudeCode',
+  'share.text': '⚾I caught {c}/{t} fly balls in Center Fly!{p}\nRank: {r}  SCORE {s} ({nav})\n{d} diving catches, {h} home runs robbed, best streak {k}\n#CenterFly #ClaudeCode #techgym',
   'card.head': 'CENTER FLY ({nav})',
   'card.catches': '{c}/{t} caught',
   'card.rank': 'Rank: {r}',
   'card.line1': 'SCORE {s} ・ Best streak {k}',
   'card.line2': 'Diving {d}  Leaping {j}  HR robbed {h}',
-  'card.tags': '#CenterFly  #ClaudeCode',
+  'card.tags': '#CenterFly  #ClaudeCode  #techgym',
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

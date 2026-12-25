@@ -93,13 +93,13 @@
   'share.copied': "Скопировано! Вставьте в соцсети",
   'share.copyFail': "Не удалось скопировать. Используйте кнопку X или LINE",
   'share.perfect': " ИДЕАЛЬНАЯ ИГРА!",
-  'share.text': "⚾Поймано {c}/{t} высоких мячей в Fly Ball Catch!{p}\nЗвание: {r}  SCORE {s} ({nav})\nНырков: {d}, отнято хоумранов: {h}, лучшая серия: {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾Поймано {c}/{t} высоких мячей в Fly Ball Catch!{p}\nЗвание: {r}  SCORE {s} ({nav})\nНырков: {d}, отнято хоумранов: {h}, лучшая серия: {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "Поймано {c}/{t}",
   'card.rank': "Звание: {r}",
   'card.line1': "SCORE {s} ・ Лучшая серия {k}",
   'card.line2': "Нырок {d}  Прыжок {j}  Отнято HR {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

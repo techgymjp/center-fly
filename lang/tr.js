@@ -93,13 +93,13 @@
   'share.copied': "Kopyalandı! Sosyal medyaya yapıştır",
   'share.copyFail': "Kopyalanamadı. X veya LINE düğmesini kullan",
   'share.perfect': " KUSURSUZ OYUN!",
-  'share.text': "⚾Fly Ball Catch'te {c}/{t} yüksek top yakaladım!{p}\nUnvan: {r}  SCORE {s} ({nav})\n{d} atılarak yakalama, {h} engellenen home run, en uzun seri {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾Fly Ball Catch'te {c}/{t} yüksek top yakaladım!{p}\nUnvan: {r}  SCORE {s} ({nav})\n{d} atılarak yakalama, {h} engellenen home run, en uzun seri {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "{c}/{t} yakalandı",
   'card.rank': "Unvan: {r}",
   'card.line1': "SCORE {s} ・ En uzun seri {k}",
   'card.line2': "Atılarak {d}  Zıplayarak {j}  Engellenen HR {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

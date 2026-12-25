@@ -93,13 +93,13 @@
   'share.copied': "تم النسخ! الصقه في وسائل التواصل",
   'share.copyFail': "تعذّر النسخ. استخدم زر X أو LINE",
   'share.perfect': " مباراة مثالية!",
-  'share.text': "⚾التقطت {c}/{t} كرة عالية في Fly Ball Catch!{p}\nاللقب: {r}  SCORE {s} ({nav})\nارتماء {d}، ضربات خارجية ممنوعة {h}، أطول سلسلة {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾التقطت {c}/{t} كرة عالية في Fly Ball Catch!{p}\nاللقب: {r}  SCORE {s} ({nav})\nارتماء {d}، ضربات خارجية ممنوعة {h}، أطول سلسلة {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "التقطت {c}/{t}",
   'card.rank': "اللقب: {r}",
   'card.line1': "SCORE {s} ・ أطول سلسلة {k}",
   'card.line2': "ارتماء {d}  قفز {j}  ضربات ممنوعة {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

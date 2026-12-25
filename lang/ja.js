@@ -74,13 +74,13 @@
   'share.copied': '結果をコピーしました!SNSに貼り付けてください',
   'share.copyFail': 'コピーできませんでした。X・LINEボタンを使ってください',
   'share.perfect': '【パーフェクト!】',
-  'share.text': '⚾センターフライで{c}/{t}球捕球!{p}\n称号:{r} SCORE {s}({nav})\nダイビング{d}・ホームランキャッチ{h}・最大{k}連続\n#センターフライ #ClaudeCode',
+  'share.text': '⚾センターフライで{c}/{t}球捕球!{p}\n称号:{r} SCORE {s}({nav})\nダイビング{d}・ホームランキャッチ{h}・最大{k}連続\n#センターフライ #ClaudeCode #techgym',
   'card.head': 'センターフライ({nav})',
   'card.catches': '{c}/{t}球',
   'card.rank': '称号:{r}',
   'card.line1': 'SCORE {s} ・ 最大{k}連続アウト',
   'card.line2': 'ダイビング{d} ジャンピング{j} HRキャッチ{h}',
-  'card.tags': '#センターフライ  #ClaudeCode',
+  'card.tags': '#センターフライ  #ClaudeCode  #techgym',
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

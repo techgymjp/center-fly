@@ -93,13 +93,13 @@
   'share.copied': "¡Copiado! Pégalo en tus redes sociales",
   'share.copyFail': "No se pudo copiar. Usa el botón de X o LINE",
   'share.perfect': " ¡JUEGO PERFECTO!",
-  'share.text': "⚾¡Atrapé {c}/{t} elevados en Fly Ball Catch!{p}\nRango: {r}  SCORE {s} ({nav})\n{d} atrapadas en plancha, {h} jonrones robados, mejor racha {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾¡Atrapé {c}/{t} elevados en Fly Ball Catch!{p}\nRango: {r}  SCORE {s} ({nav})\n{d} atrapadas en plancha, {h} jonrones robados, mejor racha {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "{c}/{t} atrapadas",
   'card.rank': "Rango: {r}",
   'card.line1': "SCORE {s} ・ Mejor racha {k}",
   'card.line2': "En plancha {d}  Saltando {j}  Jonrones robados {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

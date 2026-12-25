@@ -948,7 +948,8 @@
 
   // ---------- シェア(結果画面) ----------
   // 対応端末では成績画像つきで共有シートを開き、だめなら X・LINE・コピーで共有する
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-center-fly/';
+  // シェアで共有する URL は Web 版(GitHub Pages)
+  const SHARE_URL = 'https://techgymjp.github.io/center-fly/';
   const shareEl = document.getElementById('share');
   const $id = (id) => document.getElementById(id);
 

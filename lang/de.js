@@ -93,13 +93,13 @@
   'share.copied': "Kopiert! Füge es in sozialen Medien ein",
   'share.copyFail': "Kopieren fehlgeschlagen. Nutze die X- oder LINE-Taste",
   'share.perfect': " PERFEKTES SPIEL!",
-  'share.text': "⚾Ich habe in Fly Ball Catch {c}/{t} Flugbälle gefangen!{p}\nTitel: {r}  SCORE {s} ({nav})\n{d} Hechtfänge, {h} Home Runs geklaut, beste Serie {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾Ich habe in Fly Ball Catch {c}/{t} Flugbälle gefangen!{p}\nTitel: {r}  SCORE {s} ({nav})\n{d} Hechtfänge, {h} Home Runs geklaut, beste Serie {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "{c}/{t} gefangen",
   'card.rank': "Titel: {r}",
   'card.line1': "SCORE {s} ・ Beste Serie {k}",
   'card.line2': "Hecht {d}  Sprung {j}  HR geklaut {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

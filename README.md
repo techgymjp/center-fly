@@ -8,13 +8,15 @@
 
 `index.html` をブラウザで開くだけで遊べます(Web 版はビルド不要)。Android / iOS アプリ版もあります(下記)。
 
+- **Web 版**: https://techgymjp.github.io/center-fly/ (GitHub Pages。既定ブランチに push すると `.github/workflows/pages.yml` が公開する)
 - **Google Play**: https://play.google.com/store/apps/details?id=jp.techgym.centerfly (QR コード: `docs/play-qr.png`)
 - **App Store**: 審査中
 
 Web 版のタイトル画面の左上には Google Play へのリンクを出しています。アプリのビルド(`npm run build`)では、`web-only` の目印で囲んだ Web 版だけの部分(このリンクとテスト用フック)を取り除きます(iOS の審査対策)。
 
 3D描画に同梱の three.js(`vendor/three.min.js`, MIT License)を使っています。
-GitHub Pages などの静的ホスティングにそのまま置けます。
+GitHub Pages などの静的ホスティングにそのまま置けます。Web 版は GitHub Pages で公開しています(`vercel.json` は以前の Vercel 公開用で、Google Play・AdMob に登録済みの URL のために残しています)。
+シェアボタンで共有する URL は Web 版の URL で、共有文には全言語で `#techgym` を付けています。
 
 ## 言語
 

@@ -93,13 +93,13 @@
   'share.copied': "คัดลอกแล้ว! วางลงในโซเชียลมีเดียได้เลย",
   'share.copyFail': "คัดลอกไม่ได้ ใช้ปุ่ม X หรือ LINE แทน",
   'share.perfect': " เกมเพอร์เฟกต์!",
-  'share.text': "⚾รับลูกฟลายได้ {c}/{t} ลูกใน Fly Ball Catch!{p}\nฉายา: {r}  SCORE {s} ({nav})\nพุ่งตัวรับ {d} · ขโมยโฮมรัน {h} · ต่อเนื่องสูงสุด {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾รับลูกฟลายได้ {c}/{t} ลูกใน Fly Ball Catch!{p}\nฉายา: {r}  SCORE {s} ({nav})\nพุ่งตัวรับ {d} · ขโมยโฮมรัน {h} · ต่อเนื่องสูงสุด {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "รับได้ {c}/{t} ลูก",
   'card.rank': "ฉายา: {r}",
   'card.line1': "SCORE {s} ・ ต่อเนื่องสูงสุด {k}",
   'card.line2': "พุ่งตัว {d}  กระโดด {j}  ขโมยโฮมรัน {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

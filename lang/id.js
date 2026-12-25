@@ -93,13 +93,13 @@
   'share.copied': "Tersalin! Tempel di media sosialmu",
   'share.copyFail': "Gagal menyalin. Gunakan tombol X atau LINE",
   'share.perfect': " PERMAINAN SEMPURNA!",
-  'share.text': "⚾Aku menangkap {c}/{t} bola melambung di Fly Ball Catch!{p}\nGelar: {r}  SCORE {s} ({nav})\n{d} diving catch, {h} home run digagalkan, beruntun terbaik {k}\n#FlyBallCatch #ClaudeCode",
+  'share.text': "⚾Aku menangkap {c}/{t} bola melambung di Fly Ball Catch!{p}\nGelar: {r}  SCORE {s} ({nav})\n{d} diving catch, {h} home run digagalkan, beruntun terbaik {k}\n#FlyBallCatch #ClaudeCode #techgym",
   'card.head': "FLY BALL CATCH ({nav})",
   'card.catches': "{c}/{t} tertangkap",
   'card.rank': "Gelar: {r}",
   'card.line1': "SCORE {s} ・ Beruntun terbaik {k}",
   'card.line2': "Diving {d}  Melompat {j}  HR digagalkan {h}",
-  'card.tags': "#FlyBallCatch  #ClaudeCode",
+  'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

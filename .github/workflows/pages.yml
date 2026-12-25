@@ -1,0 +1,54 @@
+name: Web (GitHub Pages)
+
+# Web 版を GitHub Pages で公開する(https://techgymjp.github.io/center-fly/)
+# 既定ブランチに push したときと、手動で動かしたときに公開する
+on:
+  push:
+    branches:
+      - claude/exciting-bardeen-2etir5
+  workflow_dispatch:
+
+# 公開は 1 つずつ。新しい push があっても、途中の公開は止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Web 版のファイルを www/ に作る(依存パッケージは要らない)
+      - name: Build web version
+        run: npm run build:web
+
+      - uses: actions/configure-pages@v5
+        with:
+          # Pages がまだ有効でなければ、GitHub Actions から公開する設定で有効にする
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

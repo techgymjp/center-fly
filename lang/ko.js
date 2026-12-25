@@ -93,13 +93,13 @@
   'share.copied': "복사했습니다! SNS에 붙여 넣어 주세요",
   'share.copyFail': "복사하지 못했습니다. X·LINE 버튼을 이용해 주세요",
   'share.perfect': "【퍼펙트!】",
-  'share.text': "⚾센터플라이에서 {c}/{t}구 포구!{p}\n칭호: {r} SCORE {s} ({nav})\n다이빙 {d}·홈런 캐치 {h}·최대 {k}연속\n#센터플라이 #ClaudeCode",
+  'share.text': "⚾센터플라이에서 {c}/{t}구 포구!{p}\n칭호: {r} SCORE {s} ({nav})\n다이빙 {d}·홈런 캐치 {h}·최대 {k}연속\n#센터플라이 #ClaudeCode #techgym",
   'card.head': "센터플라이 ({nav})",
   'card.catches': "{c}/{t}구",
   'card.rank': "칭호: {r}",
   'card.line1': "SCORE {s} ・ 최대 {k}연속 아웃",
   'card.line2': "다이빙 {d}  점핑 {j}  홈런 캐치 {h}",
-  'card.tags': "#센터플라이  #ClaudeCode",
+  'card.tags': "#센터플라이  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

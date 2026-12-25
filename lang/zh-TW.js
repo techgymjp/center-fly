@@ -93,13 +93,13 @@
   'share.copied': "已複製！請貼到社群網站",
   'share.copyFail': "無法複製，請使用 X 或 LINE 按鈕",
   'share.perfect': "【完美！】",
-  'share.text': "⚾我在中外野飛球接住了 {c}/{t} 球！{p}\n稱號：{r} SCORE {s}（{nav}）\n飛撲 {d}・沒收全壘打 {h}・最多連續 {k}\n#中外野飛球 #ClaudeCode",
+  'share.text': "⚾我在中外野飛球接住了 {c}/{t} 球！{p}\n稱號：{r} SCORE {s}（{nav}）\n飛撲 {d}・沒收全壘打 {h}・最多連續 {k}\n#中外野飛球 #ClaudeCode #techgym",
   'card.head': "中外野飛球（{nav}）",
   'card.catches': "{c}/{t} 球",
   'card.rank': "稱號：{r}",
   'card.line1': "SCORE {s} ・ 最多連續 {k} 個出局",
   'card.line2': "飛撲 {d}  跳躍 {j}  沒收全壘打 {h}",
-  'card.tags': "#中外野飛球  #ClaudeCode",
+  'card.tags': "#中外野飛球  #ClaudeCode  #techgym",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)
