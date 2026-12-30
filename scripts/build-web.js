@@ -26,6 +26,8 @@ for (const item of [
 const platform = process.env.APP_PLATFORM || '';
 if (!['', 'android', 'ios', 'web'].includes(platform)) throw new Error(`APP_PLATFORM は android / ios / web: ${platform}`);
 const strip = platform === 'web' ? [] : ['web-only'];
+// SNS でシェアしたときの画像(OGP)は Web 版だけに入れる
+if (platform === 'web') fs.copyFileSync(path.join(root, 'ogp.jpg'), path.join(out, 'ogp.jpg'));
 if (platform === 'ios') strip.push('android-only');
 if (platform === 'android') strip.push('ios-only');
 const langFiles = fs.readdirSync(path.join(out, 'lang')).filter((f) => f.endsWith('.js')).map((f) => `lang/${f}`);
