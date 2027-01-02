@@ -28,6 +28,17 @@ if (!['', 'android', 'ios', 'web'].includes(platform)) throw new Error(`APP_PLAT
 const strip = platform === 'web' ? [] : ['web-only'];
 // SNS でシェアしたときの画像(OGP)は Web 版だけに入れる
 if (platform === 'web') fs.copyFileSync(path.join(root, 'ogp.jpg'), path.join(out, 'ogp.jpg'));
+// ファビコン・ホーム画面のアイコンも Web 版だけ(アプリはアプリのアイコンを使う)
+if (platform === 'web') {
+  fs.cpSync(path.join(root, 'web-icons'), path.join(out, 'web-icons'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'web-icons/favicon.ico'), path.join(out, 'favicon.ico'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8'));
+  manifest.icons = [
+    { src: 'web-icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'web-icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+  ];
+  fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+}
 if (platform === 'ios') strip.push('android-only');
 if (platform === 'android') strip.push('ios-only');
 const langFiles = fs.readdirSync(path.join(out, 'lang')).filter((f) => f.endsWith('.js')).map((f) => `lang/${f}`);
