@@ -803,6 +803,7 @@ window.Scene3D = (() => {
   }
 
   // ---------- 毎フレーム ----------
+  const gait = { ph: 0, t: undefined }; // 走りの位相
   function poseFielder(f, jumpH, time, b) {
     const r = fielderRig;
     r.root.position.set(f.x, jumpH, -f.y);
@@ -833,18 +834,24 @@ window.Scene3D = (() => {
     } else {
       // 走り: 腿を上げて膝を曲げ、肘を曲げて腕を振る。止まっているときは軽く構える
       const swing = Math.min(1, speed / 6);
-      const ph = time * (6 + speed * 1.3);
+      // 足の運びの位相は毎フレーム少しずつ進める(経過時間×速さにすると、速さが変わった瞬間に位相が飛んで腕がばたつく)
+      // 1 秒あたりの歩数は全力でも約 4.4 歩(脚の 1 往復 = 2 歩)
+      const dt = Math.min(0.1, Math.max(0, time - (gait.t ?? time)));
+      gait.t = time;
+      gait.ph += dt * Math.PI * 2 * (0.9 + Math.min(speed, 9) * 0.15);
+      const ph = gait.ph;
       const sL = Math.sin(ph), sR = -sL;
       r.legL.rotation.x = -sL * swing * 0.85;
       r.legR.rotation.x = -sR * swing * 0.85;
       // 後ろへ蹴った脚(腿が後ろ)は膝を大きく曲げる
       r.kneeL.rotation.x = (0.15 + Math.max(0, Math.cos(ph)) * 1.1 + Math.max(0, sL) * 0.5) * swing + 0.08;
       r.kneeR.rotation.x = (0.15 + Math.max(0, -Math.cos(ph)) * 1.1 + Math.max(0, sR) * 0.5) * swing + 0.08;
-      r.armL.rotation.x = sL * swing * 0.9 - (speed < 1 ? 0.35 : 0);
-      r.armR.rotation.x = sR * swing * 0.9;
+      // 腕は肘を約 90° に曲げたまま、肩から前後に振る(振り幅は脚より小さめ)
+      r.armL.rotation.x = sL * swing * 0.6 - (speed < 1 ? 0.35 : 0);
+      r.armR.rotation.x = sR * swing * 0.6;
       r.armL.rotation.z = 0.08; r.armR.rotation.z = -0.08;
-      r.elbowL.rotation.x = -(speed < 1 ? 0.9 : 0.3 + 1.0 * swing);
-      r.elbowR.rotation.x = -(0.25 + 1.1 * swing);
+      r.elbowL.rotation.x = -(speed < 1 ? 0.9 : 0.5 + 0.8 * swing);
+      r.elbowR.rotation.x = -(0.3 + 1.0 * swing);
       r.body.rotation.x = Math.min(0.35, speed * 0.03) + (speed < 1 ? 0.12 : 0);
       r.body.position.y = Math.abs(Math.sin(ph)) * 0.05 * swing - (speed < 1 ? 0.03 : 0);
       if (speed < 1) { r.kneeL.rotation.x = r.kneeR.rotation.x = 0.28; r.legL.rotation.x = r.legR.rotation.x = -0.15; }
