@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ 最多連續 {k} 個出局",
   'card.line2': "飛撲 {d}  跳躍 {j}  沒收全壘打 {h}",
   'card.tags': "#中外野飛球  #ClaudeCode  #techgym",
+  'break.title': "{n} 球結束！稍作休息",
+  'break.catches': "目前接住 {c} / {n} 球",
+  'break.line': "SCORE {s}   最多連續接球 {k}   還剩 {r} 球",
+  'break.continue': "繼續 ▶",
+  'share.mid': "⚾我在中外野飛球 {n} 球中接住了 {c} 球！還剩 {r} 球，挑戰中\nSCORE {s}（{nav}）\n#中外野飛球 #ClaudeCode #techgym",
+  'card.mid': "挑戰中・還剩 {r} 球",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

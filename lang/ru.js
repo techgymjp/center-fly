@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Лучшая серия {k}",
   'card.line2': "Нырок {d}  Прыжок {j}  Отнято HR {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} мячей позади! Передышка",
+  'break.catches': "Пока поймано {c} / {n}",
+  'break.line': "SCORE {s}   Лучшая серия {k}   Осталось {r}",
+  'break.continue': "Дальше ▶",
+  'share.mid': "⚾Уже поймано {c} высоких мячей из {n} в Fly Ball Catch! Осталось {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "Игра идёт · осталось {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Beruntun terbaik {k}",
   'card.line2': "Diving {d}  Melompat {j}  HR digagalkan {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} bola selesai! Istirahat sejenak",
+  'break.catches': "Sejauh ini: {c} / {n} tertangkap",
+  'break.line': "SCORE {s}   Beruntun terbaik {k}   Sisa {r}",
+  'break.continue': "Lanjut ▶",
+  'share.mid': "⚾Sejauh ini aku menangkap {c} dari {n} bola melambung di Fly Ball Catch! Sisa {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "Sedang main · sisa {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

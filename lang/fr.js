@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Meilleure série {k}",
   'card.line2': "Plongeon {d}  Saut {j}  Circuits volés {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} balles ! Petite pause",
+  'break.catches': "Pour l’instant : {c} / {n} attrapées",
+  'break.line': "SCORE {s}   Meilleure série {k}   Encore {r}",
+  'break.continue': "Continuer ▶",
+  'share.mid': "⚾Déjà {c} chandelles attrapées sur {n} dans Fly Ball Catch ! Encore {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "En cours · encore {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ ต่อเนื่องสูงสุด {k}",
   'card.line2': "พุ่งตัว {d}  กระโดด {j}  ขโมยโฮมรัน {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "ครบ {n} ลูกแล้ว! พักสักครู่",
+  'break.catches': "ตอนนี้รับได้ {c} / {n} ลูก",
+  'break.line': "SCORE {s}   ต่อเนื่องสูงสุด {k}   เหลืออีก {r} ลูก",
+  'break.continue': "เล่นต่อ ▶",
+  'share.mid': "⚾รับลูกฟลายได้ {c} จาก {n} ลูกใน Fly Ball Catch แล้ว! เหลืออีก {r} ลูก\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "กำลังเล่น · เหลือ {r} ลูก",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

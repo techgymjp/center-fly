@@ -406,8 +406,129 @@ window.Scene3D = (() => {
     return { root, body, legL, legR, armL, armR, torso, glove };
   }
 
+  // 外野手(画面の主役)。膝・肘が曲がる関節つきの体。遠くの内野の選手は makePlayer の簡単な形のまま
+  // 前 = ローカル +Z、背中 = -Z。返すものは makePlayer と同じ形(+ 膝・肘)
+  function makeFielder(opt) {
+    const lam = (color) => new THREE.MeshLambertMaterial({ color });
+    const uni = lam(opt.uniform), navy = lam(opt.cap), skin = lam(0xd9a57e);
+    const shoeMat = lam(0x15171c), leather = lam(0x8a5526), leatherDark = lam(0x5e3616), lace = lam(0xc9a06a);
+    const cap = (r, len, mat) => {
+      const g = new THREE.CapsuleGeometry(r, len, 4, 12);
+      g.translate(0, -len / 2 - r * 0.4, 0); // 上端を関節の位置に
+      return new THREE.Mesh(g, mat);
+    };
+    const root = new THREE.Group();
+    root.rotation.order = 'YXZ';
+    const body = new THREE.Group();
+    root.add(body);
+
+    // 腰(ベルトから下)
+    const hips = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.12, 4, 12), uni);
+    hips.rotation.z = Math.PI / 2; hips.scale.set(1, 1.2, 0.85);
+    hips.position.set(0, 0.97, 0);
+    body.add(hips);
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.05, 16), navy);
+    belt.scale.set(1.08, 1, 0.82); belt.position.set(0, 1.05, 0);
+    body.add(belt);
+
+    // 脚: 太もも → 膝 → すね(ストッキング) → 靴
+    const makeLeg = (side) => {
+      const hip = new THREE.Group();
+      hip.position.set(0.1 * side, 0.95, 0);
+      const thigh = cap(0.085, 0.3, uni); hip.add(thigh);
+      const knee = new THREE.Group(); knee.position.set(0, -0.44, 0); hip.add(knee);
+      const pantsLow = cap(0.072, 0.1, uni); knee.add(pantsLow); // 膝下まで届くパンツ
+      const shin = cap(0.06, 0.28, navy); shin.position.y = -0.06; knee.add(shin); // ストッキング
+      const foot = new THREE.Group(); foot.position.set(0, -0.44, 0); knee.add(foot);
+      const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.15, 4, 10), shoeMat);
+      shoe.rotation.x = Math.PI / 2; shoe.scale.set(1, 1, 0.75);
+      shoe.position.set(0, -0.02, 0.06); foot.add(shoe);
+      body.add(hip);
+      return { hip, knee };
+    };
+    const L = makeLeg(1), R = makeLeg(-1);
+
+    // 胴: 肩が広く腰に向かって細い
+    const torsoGeo = new THREE.CylinderGeometry(0.2, 0.15, 0.5, 16, 1);
+    const torso = new THREE.Mesh(torsoGeo, uni);
+    torso.scale.set(1, 1, 0.66); torso.position.set(0, 1.31, 0);
+    body.add(torso);
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), uni);
+    chest.scale.set(1.1, 0.45, 0.68); chest.position.set(0, 1.555, 0);
+    body.add(chest);
+    // 背番号(背中に貼る)
+    if (opt.back) {
+      const num = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.26), new THREE.MeshLambertMaterial({
+        map: numberTexture(opt.back, '#' + opt.uniform.toString(16).padStart(6, '0'), opt.numColor || '#1d2f6f'),
+        polygonOffset: true, polygonOffsetFactor: -2,
+      }));
+      num.position.set(0, 1.34, -0.125); num.rotation.y = Math.PI; num.rotation.x = -0.08;
+      body.add(num);
+    }
+    // 首・頭・帽子
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.1, 10), skin);
+    neck.position.set(0, 1.6, 0); body.add(neck);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.108, 16, 12), skin);
+    head.scale.set(0.92, 1.08, 1); head.position.set(0, 1.72, 0.005); body.add(head);
+    for (const sx of [1, -1]) {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), skin);
+      ear.scale.set(0.5, 1, 0.8); ear.position.set(0.1 * sx, 1.71, -0.005); body.add(ear);
+    }
+    const hat = new THREE.Mesh(new THREE.SphereGeometry(0.112, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), navy);
+    hat.scale.set(0.96, 0.9, 1.04); hat.position.set(0, 1.755, 0); body.add(hat);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 16, 1, false, -Math.PI / 2, Math.PI), navy);
+    brim.scale.set(0.95, 1, 0.85); brim.position.set(0, 1.757, 0.06); brim.rotation.x = 0.12; body.add(brim);
+    const button = new THREE.Mesh(new THREE.SphereGeometry(0.014, 6, 4), navy);
+    button.position.set(0, 1.86, 0); body.add(button);
+
+    // 腕: 肩 → 半袖 → アンダーシャツの腕 → 肘 → 前腕 → 手(左手はグラブ)
+    const makeArm = (side) => {
+      const shoulder = new THREE.Group();
+      shoulder.position.set(0.225 * side, 1.5, 0);
+      const delt = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), uni);
+      delt.scale.set(1, 0.95, 0.9); shoulder.add(delt);
+      const sleeve = cap(0.066, 0.1, uni); sleeve.position.y = 0.02; shoulder.add(sleeve);
+      const upper = cap(0.052, 0.2, navy); shoulder.add(upper);
+      const elbow = new THREE.Group(); elbow.position.set(0, -0.3, 0); shoulder.add(elbow);
+      const fore = cap(0.046, 0.18, navy); elbow.add(fore);
+      const hand = new THREE.Group(); hand.position.set(0, -0.28, 0); elbow.add(hand);
+      body.add(shoulder);
+      return { shoulder, elbow, hand };
+    };
+    const AL = makeArm(1), AR = makeArm(-1);
+    const fist = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), skin);
+    fist.scale.set(0.85, 1.1, 0.9); fist.position.y = -0.02; AR.hand.add(fist);
+
+    // グラブ: 手のひら側(前)が開いたポケット + 4本の指 + 親指 + 網
+    let glove = null;
+    if (opt.glove) {
+      const g = new THREE.Group();
+      g.position.set(0, -0.06, 0.02);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(0.1, 14, 10), leather);
+      palm.scale.set(1, 1.15, 0.5); g.add(palm);
+      const pocket = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), leatherDark);
+      pocket.rotation.x = Math.PI / 2; pocket.scale.set(1, 1, 0.35); pocket.position.set(0, 0.01, 0.045); g.add(pocket);
+      for (let i = 0; i < 4; i++) {
+        const fing = new THREE.Mesh(new THREE.CapsuleGeometry(0.026, 0.11, 3, 8), leather);
+        const x = -0.055 + i * 0.037;
+        fing.position.set(x, -0.13, 0.005); fing.rotation.z = x * 1.6; g.add(fing);
+      }
+      const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.028, 0.1, 3, 8), leather);
+      thumb.position.set(0.1, -0.03, 0.02); thumb.rotation.z = 0.7; g.add(thumb);
+      const web = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.012), lace);
+      web.position.set(0.065, -0.1, 0.02); web.rotation.z = 0.5; g.add(web);
+      AL.hand.add(g);
+      glove = g;
+    }
+    return {
+      root, body, torso, glove,
+      legL: L.hip, legR: R.hip, kneeL: L.knee, kneeR: R.knee,
+      armL: AL.shoulder, armR: AR.shoulder, elbowL: AL.elbow, elbowR: AR.elbow,
+    };
+  }
+
   function buildPlayers() {
-    fielderRig = makePlayer({ uniform: 0xf4f4f4, cap: 0x1d2f6f, back: '8', glove: true });
+    fielderRig = makeFielder({ uniform: 0xf4f4f4, cap: 0x1d2f6f, back: '8', glove: true });
     fielderRig.root.scale.setScalar(1.05);
     scene.add(fielderRig.root);
 
@@ -687,32 +808,50 @@ window.Scene3D = (() => {
     r.root.position.set(f.x, jumpH, -f.y);
     r.root.rotation.y = Math.PI - f.face;
     const speed = Math.hypot(f.vx, f.vy);
-    r.body.rotation.x = 0;
+    r.body.rotation.set(0, 0, 0);
     r.body.position.set(0, 0, 0);
     r.armL.rotation.set(0, 0, 0); r.armR.rotation.set(0, 0, 0);
+    r.legL.rotation.set(0, 0, 0); r.legR.rotation.set(0, 0, 0);
+    r.kneeL.rotation.set(0, 0, 0); r.kneeR.rotation.set(0, 0, 0);
+    r.elbowL.rotation.set(0, 0, 0); r.elbowR.rotation.set(0, 0, 0);
+    // 角度の向き: 脚・腕の rotation.x がマイナスで前へ、膝はプラスで曲がる(かかとが後ろ)、肘はマイナスで曲がる
     if (f.mode === 'dive' || f.mode === 'down') {
+      // 頭から飛び込み、両腕をまっすぐ前へ伸ばす
       const t = f.mode === 'dive' ? Math.min(1, f.t / 0.2) : 1;
       r.body.rotation.x = 1.45 * t;
       r.body.position.set(0, -0.15 * t, 0);
-      r.armL.rotation.x = -2.9 * t; r.armR.rotation.x = -2.6 * t;
-      r.legL.rotation.x = 0.2; r.legR.rotation.x = -0.1;
+      r.armL.rotation.x = -2.95 * t; r.armR.rotation.x = -2.7 * t; r.armR.rotation.z = -0.15 * t;
+      r.elbowR.rotation.x = -0.25 * t;
+      r.legL.rotation.x = 0.15; r.legR.rotation.x = -0.05;
+      r.kneeL.rotation.x = 0.5 * t; r.kneeR.rotation.x = 0.9 * t;
     } else if (f.mode === 'jump') {
+      // フェンス際のジャンプ: グラブの腕を真上へ伸ばし、片膝を引き上げる
       r.armL.rotation.x = -3.0; r.armL.rotation.z = 0.2;
-      r.armR.rotation.x = -0.6;
-      r.legL.rotation.x = -0.5; r.legR.rotation.x = 0.3;
+      r.armR.rotation.x = -0.7; r.elbowR.rotation.x = -1.2;
+      r.legL.rotation.x = -0.9; r.kneeL.rotation.x = 1.3;
+      r.legR.rotation.x = 0.25; r.kneeR.rotation.x = 0.35;
     } else {
-      const swing = Math.min(1, speed / 6) * 0.9;
+      // 走り: 腿を上げて膝を曲げ、肘を曲げて腕を振る。止まっているときは軽く構える
+      const swing = Math.min(1, speed / 6);
       const ph = time * (6 + speed * 1.3);
-      r.legL.rotation.x = Math.sin(ph) * swing;
-      r.legR.rotation.x = -Math.sin(ph) * swing;
-      r.armL.rotation.x = -Math.sin(ph) * swing * 0.8 - (speed < 1 ? 0.3 : 0);
-      r.armR.rotation.x = Math.sin(ph) * swing * 0.8;
-      r.body.rotation.x = Math.min(0.35, speed * 0.03);
-      r.body.position.y = Math.abs(Math.sin(ph)) * 0.05 * swing;
+      const sL = Math.sin(ph), sR = -sL;
+      r.legL.rotation.x = -sL * swing * 0.85;
+      r.legR.rotation.x = -sR * swing * 0.85;
+      // 後ろへ蹴った脚(腿が後ろ)は膝を大きく曲げる
+      r.kneeL.rotation.x = (0.15 + Math.max(0, Math.cos(ph)) * 1.1 + Math.max(0, sL) * 0.5) * swing + 0.08;
+      r.kneeR.rotation.x = (0.15 + Math.max(0, -Math.cos(ph)) * 1.1 + Math.max(0, sR) * 0.5) * swing + 0.08;
+      r.armL.rotation.x = sL * swing * 0.9 - (speed < 1 ? 0.35 : 0);
+      r.armR.rotation.x = sR * swing * 0.9;
+      r.armL.rotation.z = 0.08; r.armR.rotation.z = -0.08;
+      r.elbowL.rotation.x = -(speed < 1 ? 0.9 : 0.3 + 1.0 * swing);
+      r.elbowR.rotation.x = -(0.25 + 1.1 * swing);
+      r.body.rotation.x = Math.min(0.35, speed * 0.03) + (speed < 1 ? 0.12 : 0);
+      r.body.position.y = Math.abs(Math.sin(ph)) * 0.05 * swing - (speed < 1 ? 0.03 : 0);
+      if (speed < 1) { r.kneeL.rotation.x = r.kneeR.rotation.x = 0.28; r.legL.rotation.x = r.legR.rotation.x = -0.15; }
     }
     // 捕ったらグラブを高く掲げる
     if (b && b.caught && f.mode !== 'dive' && f.mode !== 'down') {
-      r.armL.rotation.x = -2.9; r.armL.rotation.z = 0.15;
+      r.armL.rotation.x = -2.9; r.armL.rotation.z = 0.15; r.elbowL.rotation.x = -0.1;
     }
     // ボールが近づいたらグラブを差し出す
     if (b && !b.waiting && !b.landed && !b.caught && f.mode !== 'dive' && f.mode !== 'down') {
@@ -724,6 +863,7 @@ window.Scene3D = (() => {
         const w = Math.min(1, (4.5 - dh) / 2);
         r.armL.rotation.x = r.armL.rotation.x * (1 - w) + Math.max(-3.1, Math.min(-0.4, -(Math.PI / 2 + elev))) * w;
         r.armL.rotation.z = Math.max(-1.0, Math.min(1.0, -Math.atan2(right, 1.2))) * w;
+        r.elbowL.rotation.x = r.elbowL.rotation.x * (1 - w) - 0.15 * w;
       }
     }
     fielderShadow.position.set(f.x, 0.03, -f.y);

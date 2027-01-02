@@ -107,6 +107,7 @@ html, body {
   z-index: 2;
 }
 
+#share .row[hidden],
 #share[hidden] {
   display: none;
 }

@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Chuỗi dài nhất {k}",
   'card.line2': "Bay người {d}  Nhảy {j}  Chặn HR {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "Xong {n} quả! Nghỉ một chút",
+  'break.catches': "Đến giờ: bắt được {c} / {n}",
+  'break.line': "SCORE {s}   Chuỗi dài nhất {k}   Còn {r} quả",
+  'break.continue': "Tiếp tục ▶",
+  'share.mid': "⚾Mình đã bắt được {c}/{n} quả bóng bổng trong Fly Ball Catch! Còn {r} quả\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "Đang chơi · còn {r} quả",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

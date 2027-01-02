@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Mejor racha {k}",
   'card.line2': "En plancha {d}  Saltando {j}  Jonrones robados {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "¡{n} batazos! Un respiro",
+  'break.catches': "Hasta ahora: {c} / {n} atrapadas",
+  'break.line': "SCORE {s}   Mejor racha {k}   Faltan {r}",
+  'break.continue': "Seguir ▶",
+  'share.mid': "⚾¡Llevo {c} de {n} elevados atrapados en Fly Ball Catch! Faltan {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "En juego · faltan {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

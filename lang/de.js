@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Beste Serie {k}",
   'card.line2': "Hecht {d}  Sprung {j}  HR geklaut {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} Bälle geschafft! Kurze Pause",
+  'break.catches': "Bisher: {c} / {n} gefangen",
+  'break.line': "SCORE {s}   Beste Serie {k}   Noch {r}",
+  'break.continue': "Weiter ▶",
+  'share.mid': "⚾Bisher {c} von {n} Flugbällen in Fly Ball Catch gefangen! Noch {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "Läuft · noch {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

@@ -81,6 +81,12 @@
   'card.line1': 'SCORE {s} ・ Best streak {k}',
   'card.line2': 'Diving {d}  Leaping {j}  HR robbed {h}',
   'card.tags': '#CenterFly  #ClaudeCode  #techgym',
+  'break.title': "{n} balls done! Take a breather",
+  'break.catches': "So far: {c} / {n} caught",
+  'break.line': "SCORE {s}   Best streak {k}   {r} to go",
+  'break.continue': "Continue ▶",
+  'share.mid': "⚾{c} of {n} fly balls caught in Center Fly so far! {r} to go\nSCORE {s} ({nav})\n#CenterFly #ClaudeCode #techgym",
+  'card.mid': "In progress · {r} to go",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

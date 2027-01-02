@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ 최대 {k}연속 아웃",
   'card.line2': "다이빙 {d}  점핑 {j}  홈런 캐치 {h}",
   'card.tags': "#센터플라이  #ClaudeCode  #techgym",
+  'break.title': "{n}구 종료! 잠깐 쉬어 가요",
+  'break.catches': "지금까지 {c} / {n}구 포구",
+  'break.line': "SCORE {s}   최대 연속 포구 {k}   남은 공 {r}구",
+  'break.continue': "계속 ▶",
+  'share.mid': "⚾센터플라이에서 {n}구 중 {c}구 포구! 남은 {r}구 도전 중\nSCORE {s} ({nav})\n#센터플라이 #ClaudeCode #techgym",
+  'card.mid': "도전 중 · 남은 {r}구",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

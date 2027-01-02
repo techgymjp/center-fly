@@ -11,6 +11,7 @@
   const WALL_H = 3.0;     // フェンスの高さ
   const HOME_POS = { x: 0, y: 92 };
   const TOTAL = 100;
+  const BREAK_EVERY = 20; // この球数ごとにひと区切り(途中成績とシェア)
 
   const WALK = 6.0, DASH = 8.6, ACC = 24;
   const STAMINA_MAX = 5.0, STAMINA_REGEN = 0.35;
@@ -134,6 +135,7 @@
       pointers.set(e.pointerId, 'none');
       return;
     }
+    if (state.phase === 'break') { pointers.set(e.pointerId, 'none'); return; } // 区切りは「続ける」ボタンで進む
     if (state.paused) { pointers.set(e.pointerId, 'none'); return; } // ポーズ中は「再開」ボタンで戻る
     if (Math.hypot(p.x - RING.x, p.y - RING.y) <= RING.r + 30) {
       pointers.set(e.pointerId, 'ring');
@@ -608,7 +610,7 @@
   // web-only:end
 
   function togglePause() {
-    if (state.phase === 'title' || state.phase === 'over') return;
+    if (state.phase === 'title' || state.phase === 'over' || state.phase === 'break') return;
     state.paused = !state.paused;
   }
 
@@ -617,6 +619,15 @@
     state.time += dt;
     if (state.phase === 'title') {
       if (pressed.start) { pressed.start = false; newGame(); }
+      return;
+    }
+    if (state.phase === 'break') {
+      state.overT += dt;
+      if (pressed.start && state.overT > 1.0) continueGame();
+      // web-only:start
+      if (bot) continueGame(); // 自動操作(テスト・ストア画像の撮影)では区切りで止めない
+      // web-only:end
+      pressed.start = false;
       return;
     }
     if (state.phase === 'over') {
@@ -656,8 +667,35 @@
     if (state.phase === 'result' && state.phaseT >= 1.6 && !redo.active) {
       state.index++;
       if (state.index >= TOTAL) gameOver();
+      else if (state.index % BREAK_EVERY === 0) startBreak();
       else startBall();
     }
+  }
+
+  // ---------- ひと区切り(20球ごと) ----------
+  // 途中成績を出してシェアできるようにし、「続ける」で次の球へ(アプリは続ける前に全画面広告)
+  function startBreak() {
+    state.phase = 'break';
+    state.overT = 0;
+    Sound.cheer(0.6, 2);
+  }
+
+  let continueBusy = false;
+  async function continueGame() {
+    if (state.phase !== 'break' || continueBusy) return;
+    continueBusy = true;
+    if (Ads.available) await Ads.showInterstitial(3000);
+    continueBusy = false;
+    if (state.phase === 'break') startBall();
+  }
+
+  function drawBreak() {
+    ctx.fillStyle = 'rgba(8,14,20,0.62)';
+    ctx.fillRect(0, 0, W, H);
+    // 下の方は HTML のシェア・続けるボタンなので上に詰める
+    centerText(t('break.title', { n: state.index }), 90, 34, '#ffffff', '900');
+    centerText(t('break.catches', { c: state.catches, n: state.index }), 140, 38, '#9fe8ff', '900');
+    centerText(t('break.line', { s: state.score, k: state.bestStreak, r: TOTAL - state.index }), 184, 17, '#e6e6e6');
   }
 
   function gameOver() {
@@ -756,7 +794,7 @@
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(t('hud.pitch', { n: Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40, 226);
+    ctx.fillText(t('hud.pitch', { n: state.phase === 'break' ? state.index : Math.min(state.index + 1, TOTAL), t: TOTAL }), 24, 40, 226);
     // 捕球・落球・連続を横に並べる(言語で文字幅が変わるので測って詰め、枠に入らなければ字を小さくする)
     const stats = [['hud.catches', state.catches, '#9fe8ff'], ['hud.misses', state.misses, '#ff8b8b'], ['hud.streak', state.streak, '#ffe14d']]
       .map(([key, n, col]) => [t(key, { n }), col]);
@@ -955,7 +993,11 @@
 
   const navLabel = () => t(state.navUsed ? 'nav.on' : 'nav.off') + (state.redoUsed ? t(state.redoUsed === 1 ? 'nav.redo1' : 'nav.redo', { n: state.redoUsed }) : '');
 
+  const isBreak = () => state.phase === 'break';
   function shareText() {
+    if (isBreak()) {
+      return t('share.mid', { n: state.index, c: state.catches, r: TOTAL - state.index, s: state.score, nav: navLabel() });
+    }
     const [rank] = rankOf(state.catches);
     return t('share.text', {
       c: state.catches, t: TOTAL, p: state.catches === TOTAL ? t('share.perfect') : '', r: rank,
@@ -969,6 +1011,9 @@
     $id('shareLine').href = 'https://line.me/R/share?text=' + encodeURIComponent(text + '\n' + SHARE_URL);
     $id('shareMsg').textContent = t(NATIVE ? 'share.msg.native' : navigator.share ? 'share.msg.image' : 'share.msg.links');
     $id('retryBtn').textContent = t('over.retryBtn') + (isTouch ? '' : ' (SPACE)');
+    $id('continueBtn').textContent = t('break.continue') + (isTouch ? '' : ' (SPACE)');
+    $id('breakRow').hidden = !isBreak();
+    $id('overRow').hidden = isBreak();
   }
 
   // 成績カード画像(1200x630)
@@ -996,9 +1041,11 @@
     g.fillStyle = '#9fd8ff'; g.font = font(800, 36); g.fillText(t('card.head', { nav: navLabel() }), 600, 70, 1100);
     const gold = g.createLinearGradient(0, 120, 0, 280);
     gold.addColorStop(0, '#fff6c4'); gold.addColorStop(0.5, '#ffd000'); gold.addColorStop(1, '#ff8a00');
-    g.fillStyle = gold; g.font = font(900, 140); g.fillText(t('card.catches', { c: state.catches, t: TOTAL }), 600, 200, 1100);
+    // 区切り(途中)では、ここまでの球数と残りの球数を出す
+    g.fillStyle = gold; g.font = font(900, 140); g.fillText(t('card.catches', { c: state.catches, t: isBreak() ? state.index : TOTAL }), 600, 200, 1100);
     const [rank] = rankOf(state.catches);
-    g.fillStyle = '#ff9d3c'; g.font = font(900, 52); g.fillText(t('card.rank', { r: rank }), 600, 330, 1100);
+    g.fillStyle = '#ff9d3c'; g.font = font(900, 52);
+    g.fillText(isBreak() ? t('card.mid', { r: TOTAL - state.index }) : t('card.rank', { r: rank }), 600, 330, 1100);
     g.fillStyle = '#ffffff'; g.font = font(800, 40);
     g.fillText(t('card.line1', { s: state.score, k: state.bestStreak }), 600, 415, 1100);
     g.fillText(t('card.line2', { d: state.tech.dive, j: state.tech.jump, h: state.tech.hr }), 600, 485, 1100);
@@ -1049,8 +1096,10 @@
   for (const ev of ['pointerdown', 'pointerup', 'keydown']) shareEl.addEventListener(ev, (e) => e.stopPropagation());
 
   function updateShareVisibility() {
-    const show = state.phase === 'over' && state.overT > 0.6;
-    if (show !== !shareEl.hidden) {
+    const show = (state.phase === 'over' || state.phase === 'break') && state.overT > 0.6 && !continueBusy;
+    const mode = show ? state.phase : '';
+    if (mode !== shareEl.dataset.mode) {
+      shareEl.dataset.mode = mode;
       shareEl.hidden = !show;
       if (show) prepareShare();
     }
@@ -1079,6 +1128,7 @@
     }
     if (state.phase === 'title') drawTitle();
     if (state.phase === 'over') drawOver();
+    if (state.phase === 'break') drawBreak();
     updateShareVisibility();
     updateLegalVisibility();
     updateBanner();
@@ -1131,7 +1181,7 @@
   function drawMute() {
     const { x, y, r } = MUTE;
     ctx.save();
-    if (!Sound.muted && !Sound.ready && state.phase !== 'title' && state.phase !== 'over') {
+    if (!Sound.muted && !Sound.ready && state.phase !== 'title' && state.phase !== 'over' && state.phase !== 'break') {
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(x - 84, y + 26, 168, 24);
       ctx.fillStyle = '#ffe14d';
@@ -1190,6 +1240,8 @@
 
   // 結果画面の「もう一度」ボタン
   $id('retryBtn').addEventListener('click', () => { audio(); if (state.phase === 'over') retry(); });
+  // 区切りの「続ける」ボタン
+  $id('continueBtn').addEventListener('click', () => { audio(); continueGame(); });
 
   // ---------- タイトルへ戻る(結果画面・ポーズ画面) ----------
   // 戻る前に毎回、全画面広告を出す(アプリのみ)

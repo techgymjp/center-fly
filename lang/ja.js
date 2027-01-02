@@ -81,6 +81,12 @@
   'card.line1': 'SCORE {s} ・ 最大{k}連続アウト',
   'card.line2': 'ダイビング{d} ジャンピング{j} HRキャッチ{h}',
   'card.tags': '#センターフライ  #ClaudeCode  #techgym',
+  'break.title': "{n} 球終了!ひと区切り",
+  'break.catches': "ここまで {c} / {n} 球 捕球",
+  'break.line': "SCORE {s}   最大連続捕球 {k}   残り {r} 球",
+  'break.continue': "続ける ▶",
+  'share.mid': "⚾センターフライで{n}球中{c}球捕球!残り{r}球、挑戦中\nSCORE {s}({nav})\n#センターフライ #ClaudeCode #techgym",
+  'card.mid': "挑戦中・残り{r}球",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

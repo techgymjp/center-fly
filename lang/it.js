@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ Serie migliore {k}",
   'card.line2': "Tuffo {d}  Salto {j}  Fuoricampo rubati {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} palle! Una pausa",
+  'break.catches': "Finora: {c} / {n} prese",
+  'break.line': "SCORE {s}   Serie migliore {k}   Ne mancano {r}",
+  'break.continue': "Continua ▶",
+  'share.mid': "⚾Finora ho preso {c} palle alte su {n} in Fly Ball Catch! Ne mancano {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "In corso · ne mancano {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

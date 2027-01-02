@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ En uzun seri {k}",
   'card.line2': "Atılarak {d}  Zıplayarak {j}  Engellenen HR {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "{n} top bitti! Kısa bir mola",
+  'break.catches': "Şimdiye kadar: {c} / {n} yakalandı",
+  'break.line': "SCORE {s}   En uzun seri {k}   Kalan {r}",
+  'break.continue': "Devam ▶",
+  'share.mid': "⚾Fly Ball Catch'te şimdiye kadar {n} topta {c} yakaladım! Kalan {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "Devam ediyor · kalan {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)

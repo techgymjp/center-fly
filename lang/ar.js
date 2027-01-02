@@ -100,6 +100,12 @@
   'card.line1': "SCORE {s} ・ أطول سلسلة {k}",
   'card.line2': "ارتماء {d}  قفز {j}  ضربات ممنوعة {h}",
   'card.tags': "#FlyBallCatch  #ClaudeCode  #techgym",
+  'break.title': "انتهت {n} كرة! استراحة قصيرة",
+  'break.catches': "حتى الآن: التقطت {c}/{n}",
+  'break.line': "SCORE {s}   أطول سلسلة {k}   المتبقي {r}",
+  'break.continue': "متابعة ◀",
+  'share.mid': "⚾التقطت حتى الآن {c} من {n} كرة عالية في Fly Ball Catch! المتبقي {r}\nSCORE {s} ({nav})\n#FlyBallCatch #ClaudeCode #techgym",
+  'card.mid': "اللعب مستمر · المتبقي {r}",
 };
 // web-only:start
 // Web 版だけの文言(アプリのビルドでは取り除く)
